@@ -245,10 +245,12 @@ header.scrolled .header-inner {
   left: 0;
   bottom: 0;
   height: 2px;
-  width: 0%;
+  width: 100%;
   background: linear-gradient(90deg, transparent, var(--accent), var(--accent-light));
   opacity: 0.9;
-  transition: width 0.08s linear;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
   pointer-events: none;
 }
 
@@ -1741,60 +1743,59 @@ footer {
 }
 
 /* =========================================================
-   Ambient Aurora / Gold Mesh Glows (Refracted through Glass)
+   Ambient Aurora / Gold Mesh Glows (Zero-Cost Soft Gradients)
    ========================================================= */
 .bg-glow {
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
   z-index: 1;
-  filter: blur(110px);
   opacity: var(--glow-opacity);
   will-change: transform;
   animation: driftGlow 18s ease-in-out infinite alternate;
 }
 
 .bg-glow-1 {
-  width: 520px;
-  height: 520px;
-  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.42) 0%, transparent 70%);
-  top: -12%;
-  left: -8%;
+  width: 680px;
+  height: 680px;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.28) 0%, rgba(var(--accent-rgb), 0.1) 38%, transparent 68%);
+  top: -18%;
+  left: -12%;
 }
 
 .bg-glow-2 {
-  width: 480px;
-  height: 480px;
-  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.32) 0%, rgba(180, 140, 210, 0.14) 45%, transparent 70%);
-  bottom: -14%;
-  right: -8%;
+  width: 620px;
+  height: 620px;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.22) 0%, rgba(180, 140, 210, 0.09) 38%, transparent 68%);
+  bottom: -18%;
+  right: -12%;
   animation-delay: -6s;
 }
 
 .bg-glow-3 {
-  width: 460px;
-  height: 460px;
-  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.34) 0%, transparent 70%);
-  top: 8%;
-  right: 8%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.22) 0%, rgba(var(--accent-rgb), 0.08) 38%, transparent 68%);
+  top: 4%;
+  right: 4%;
   animation-delay: -3s;
 }
 
 .bg-glow-4 {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.32) 0%, transparent 70%);
-  top: 18%;
-  left: 6%;
+  width: 640px;
+  height: 640px;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.2) 0%, rgba(var(--accent-rgb), 0.07) 38%, transparent 68%);
+  top: 12%;
+  left: 2%;
   animation-delay: -9s;
 }
 
 .bg-glow-5 {
-  width: 460px;
-  height: 460px;
-  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.38) 0%, transparent 70%);
-  bottom: 8%;
-  right: 6%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.24) 0%, rgba(var(--accent-rgb), 0.08) 38%, transparent 68%);
+  bottom: 4%;
+  right: 2%;
   animation-delay: -4s;
 }
 
@@ -2169,6 +2170,102 @@ footer {
 
   .hours-table td {
     font-size: 0.82rem;
+  }
+}
+
+/* =========================================================
+   Mobile GPU Performance Tier (120fps smooth scrolling)
+   Keeps crisp Apple glass on floating chrome while removing
+   expensive stacked backdrop-filters on scrolling cards.
+   ========================================================= */
+@media (max-width: 992px), (hover: none) and (pointer: coarse) {
+  body::after {
+    display: none;
+  }
+
+  .bg-glow {
+    animation: none;
+    will-change: auto;
+  }
+
+  /* Tune floating glass chrome blur for smooth mobile compositing */
+  header {
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+  }
+
+  .sticky-actions {
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+  }
+
+  nav {
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+
+  .modal {
+    backdrop-filter: blur(16px) saturate(130%);
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+  }
+
+  /* Use crisp frosted-tint surfaces on scrolling cards (no per-frame GPU blur) */
+  .hero-subtitle,
+  .section-subtitle,
+  .btn-glass,
+  .hero-image-frame,
+  .hero-frame-badge,
+  .marquee-banner,
+  .about-img,
+  .stat-item,
+  .portfolio-filters,
+  .portfolio-overlay,
+  .review-card,
+  .info-card,
+  .status-badge,
+  .contact-form,
+  .carousel-btn,
+  .scroll-indicator {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  [data-theme="light"] .hero-subtitle,
+  [data-theme="light"] .section-subtitle,
+  [data-theme="light"] .btn-glass,
+  [data-theme="light"] .hero-image-frame,
+  [data-theme="light"] .marquee-banner,
+  [data-theme="light"] .about-img,
+  [data-theme="light"] .stat-item,
+  [data-theme="light"] .portfolio-filters,
+  [data-theme="light"] .review-card,
+  [data-theme="light"] .info-card,
+  [data-theme="light"] .contact-form,
+  [data-theme="light"] .carousel-btn {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(250, 250, 252, 0.84));
+  }
+
+  [data-theme="dark"] .hero-subtitle,
+  [data-theme="dark"] .section-subtitle,
+  [data-theme="dark"] .btn-glass,
+  [data-theme="dark"] .hero-image-frame,
+  [data-theme="dark"] .marquee-banner,
+  [data-theme="dark"] .about-img,
+  [data-theme="dark"] .stat-item,
+  [data-theme="dark"] .portfolio-filters,
+  [data-theme="dark"] .review-card,
+  [data-theme="dark"] .info-card,
+  [data-theme="dark"] .contact-form,
+  [data-theme="dark"] .carousel-btn {
+    background: linear-gradient(160deg, rgba(24, 29, 43, 0.92), rgba(16, 20, 30, 0.88));
+  }
+
+  .hero-frame-badge {
+    background: rgba(12, 14, 20, 0.78);
+  }
+
+  .portfolio-overlay {
+    background: linear-gradient(135deg, rgba(16, 18, 26, 0.82), rgba(16, 18, 26, 0.68));
   }
 }
 

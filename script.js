@@ -37,43 +37,64 @@ document.addEventListener('DOMContentLoaded', () => {
   let isModalSwitching = false;
 
   /* =========================================================
-     1. Scroll Choreography (RAF-throttled)
+     1. Scroll Choreography (RAF-throttled, Zero Layout Thrash)
      ========================================================= */
   let scrollTicking = false;
+  let cachedDocHeight = 1;
+  let cachedSections = [];
+  let isDesktopPointer = window.innerWidth > 992 && window.matchMedia('(pointer: fine)').matches;
+
+  function cacheScrollMetrics() {
+    cachedDocHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    cachedSections = Array.from(sections).map(section => ({
+      id: section.getAttribute('id') || 'hero',
+      top: section.offsetTop
+    }));
+    isDesktopPointer = window.innerWidth > 992 && window.matchMedia('(pointer: fine)').matches;
+  }
+
+  let lastProgress = -1;
+  let lastActiveId = '';
+  let lastScrolled = false;
 
   function onScrollUpdate() {
     const scrollY = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
 
-    // Header pill shrink state
-    if (scrollY > 40) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
+    // Header pill shrink state (only touch DOM on state flip)
+    const isScrolled = scrollY > 40;
+    if (isScrolled !== lastScrolled) {
+      header.classList.toggle('scrolled', isScrolled);
+      lastScrolled = isScrolled;
     }
 
-    // Hairline scroll progress bar
-    if (scrollProgress && docHeight > 0) {
-      const progress = Math.min(100, Math.max(0, (scrollY / docHeight) * 100));
-      scrollProgress.style.width = `${progress}%`;
+    // Hairline scroll progress bar (GPU-only scaleX)
+    if (scrollProgress) {
+      const progress = Math.min(1, Math.max(0, scrollY / cachedDocHeight));
+      if (Math.abs(progress - lastProgress) > 0.001) {
+        scrollProgress.style.transform = `scaleX(${progress})`;
+        lastProgress = progress;
+      }
     }
 
-    // Active section nav spy
+    // Active section nav spy (reads cached offsets, only updates DOM on change)
     let currentId = 'hero';
     const triggerY = scrollY + 180;
-    sections.forEach(section => {
-      if (triggerY >= section.offsetTop) {
-        currentId = section.getAttribute('id') || 'hero';
+    for (let i = 0; i < cachedSections.length; i++) {
+      if (triggerY >= cachedSections[i].top) {
+        currentId = cachedSections[i].id;
       }
-    });
+    }
 
-    navLinks.forEach(link => {
-      const href = link.getAttribute('href').replace('#', '');
-      link.classList.toggle('active', href === currentId);
-    });
+    if (currentId !== lastActiveId) {
+      lastActiveId = currentId;
+      navLinks.forEach(link => {
+        const href = link.getAttribute('href').replace('#', '');
+        link.classList.toggle('active', href === currentId);
+      });
+    }
 
-    // Subtle parallax on hero glass frame
-    if (heroFrame && !prefersReducedMotion && window.innerWidth > 992 && scrollY < window.innerHeight) {
+    // Subtle parallax on hero glass frame (desktop fine pointer only)
+    if (heroFrame && !prefersReducedMotion && isDesktopPointer && scrollY < window.innerHeight) {
       const offset = scrollY * 0.08;
       heroFrame.style.transform = `translate3d(0, ${offset}px, 0)`;
     }
@@ -81,12 +102,21 @@ document.addEventListener('DOMContentLoaded', () => {
     scrollTicking = false;
   }
 
+  window.addEventListener('resize', () => {
+    cacheScrollMetrics();
+    onScrollUpdate();
+  }, { passive: true });
+  window.addEventListener('load', () => {
+    cacheScrollMetrics();
+    onScrollUpdate();
+  });
   window.addEventListener('scroll', () => {
     if (!scrollTicking) {
       requestAnimationFrame(onScrollUpdate);
       scrollTicking = true;
     }
   }, { passive: true });
+  cacheScrollMetrics();
   onScrollUpdate();
 
   /* =========================================================
