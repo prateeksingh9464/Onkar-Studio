@@ -5,12 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Onkar Studio | Premium Wedding & Event Photography in Garhdiwala</title>
   <meta name="description" content="Capture your most cherished moments with Onkar Studio, Garhdiwala's premier photography destination since 1967. Specializing in high-end wedding, pre-wedding, and event photography.">
+  <meta name="theme-color" id="meta-theme-color" content="#f5f5f7">
+  <link rel="canonical" href="https://onkarstudio.com/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Open Graph / Social Sharing (WhatsApp, Instagram, Facebook, iMessage) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Onkar Studio | Premium Wedding & Event Photography">
+  <meta property="og:description" content="Garhdiwala's premier photography destination since 1967. Wedding, pre-wedding, portrait & event photography with timeless artistry.">
+  <meta property="og:url" content="https://onkarstudio.com/">
+  <meta property="og:image" content="https://onkarstudio.com/images/sikh_wedding_couple.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Onkar Studio | Premium Wedding & Event Photography">
+  <meta name="twitter:description" content="Capturing raw emotions and timeless Punjabi traditions in Garhdiwala since 1967.">
+  <meta name="twitter:image" content="https://onkarstudio.com/images/sikh_wedding_couple.jpg">
+
+  <!-- Fast Google Fonts discovery -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
+
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script>
     (function() {
       const saved = localStorage.getItem('theme') || 'light';
       document.documentElement.setAttribute('data-theme', saved);
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', saved === 'dark' ? '#07090e' : '#f5f5f7');
     })();
   </script>
   <script type="application/ld+json">
@@ -18,7 +40,7 @@
     "@context": "https://schema.org",
     "@type": "PhotographyStore",
     "name": "Onkar Studio",
-    "image": "images/Studio%20Signboard.png",
+    "image": "https://onkarstudio.com/images/Studio%20Signboard.png",
     "@id": "https://onkarstudio.com/#store",
     "url": "https://onkarstudio.com",
     "telephone": "+917589830433",
@@ -65,6 +87,8 @@
 </head>
 <body>
 
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
   <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
 
   <header id="header">
@@ -93,6 +117,7 @@
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
+  <main id="main-content">
   <section class="hero" id="hero">
     <div class="bg-glow bg-glow-1"></div>
     <div class="bg-glow bg-glow-2"></div>
@@ -112,7 +137,8 @@
       <div class="hero-visual-right">
         <div class="hero-image-frame" id="hero-frame">
           <picture>
-            <img src="images/Studio Signboard.png" alt="Onkar Studio Signboard" class="hero-showcase-img" fetchpriority="high" loading="eager">
+            <source srcset="images/studio_signboard.webp" type="image/webp">
+            <img src="images/Studio Signboard.png" alt="Onkar Studio Signboard" class="hero-showcase-img" width="3600" height="1800" fetchpriority="high" loading="eager" decoding="async">
           </picture>
           <div class="hero-frame-badge">
             <span class="badge-dot"></span>
@@ -161,7 +187,8 @@
       <div class="about-grid">
         <div class="about-img">
           <picture>
-            <img src="images/studio_legacy.jpg" alt="Onkar Studio Heritage & Photography Craftsmanship Since 1967" loading="lazy">
+            <source srcset="images/studio_legacy.webp" type="image/webp">
+            <img src="images/studio_legacy.jpg" alt="Onkar Studio Heritage & Photography Craftsmanship Since 1967" width="1152" height="864" loading="lazy" decoding="async">
           </picture>
         </div>
         <div class="about-info">
@@ -208,7 +235,8 @@
       <div class="portfolio-grid">
         <div class="portfolio-item" data-category="weddings">
           <picture>
-            <img src="images/wedding_henna_hands.jpg" alt="Punjabi Bridal Mehndi" loading="lazy">
+            <source srcset="images/wedding_henna_hands.webp" type="image/webp">
+            <img src="images/wedding_henna_hands.jpg" alt="Punjabi Bridal Mehndi" width="864" height="1152" loading="lazy" decoding="async">
           </picture>
           <div class="portfolio-overlay">
             <span class="portfolio-cat">Weddings</span>
@@ -217,7 +245,8 @@
         </div>
         <div class="portfolio-item" data-category="pre-weddings">
           <picture>
-            <img src="images/prewedding_mustard_field.jpg" alt="Mustard Field Pre-Wedding" loading="lazy">
+            <source srcset="images/prewedding_mustard_field.webp" type="image/webp">
+            <img src="images/prewedding_mustard_field.jpg" alt="Mustard Field Pre-Wedding" width="1152" height="864" loading="lazy" decoding="async">
           </picture>
           <div class="portfolio-overlay">
             <span class="portfolio-cat">Pre-Weddings</span>
@@ -226,7 +255,8 @@
         </div>
         <div class="portfolio-item" data-category="events">
           <picture>
-            <img src="images/punjabi_haldi_ceremony.jpg" alt="Vibrant Haldi Ceremony" loading="lazy">
+            <source srcset="images/punjabi_haldi_ceremony.webp" type="image/webp">
+            <img src="images/punjabi_haldi_ceremony.jpg" alt="Vibrant Haldi Ceremony" width="864" height="1152" loading="lazy" decoding="async">
           </picture>
           <div class="portfolio-overlay">
             <span class="portfolio-cat">Events</span>
@@ -235,7 +265,8 @@
         </div>
         <div class="portfolio-item" data-category="weddings">
           <picture>
-            <img src="images/sikh_wedding_couple.jpg" alt="Royal Sikh Wedding" loading="lazy">
+            <source srcset="images/sikh_wedding_couple.webp" type="image/webp">
+            <img src="images/sikh_wedding_couple.jpg" alt="Royal Sikh Wedding" width="864" height="1152" loading="lazy" decoding="async">
           </picture>
           <div class="portfolio-overlay">
             <span class="portfolio-cat">Weddings</span>
@@ -244,7 +275,8 @@
         </div>
         <div class="portfolio-item" data-category="portraits">
           <picture>
-            <img src="images/punjabi_bride_portrait.jpg" alt="Bridal Studio Portrait" loading="lazy">
+            <source srcset="images/punjabi_bride_portrait.webp" type="image/webp">
+            <img src="images/punjabi_bride_portrait.jpg" alt="Bridal Studio Portrait" width="864" height="1152" loading="lazy" decoding="async">
           </picture>
           <div class="portfolio-overlay">
             <span class="portfolio-cat">Portraits</span>
@@ -253,7 +285,8 @@
         </div>
         <div class="portfolio-item" data-category="events">
           <picture>
-            <img src="images/punjabi_wedding_dhol.jpg" alt="Festive Dhol Beats" loading="lazy">
+            <source srcset="images/punjabi_wedding_dhol.webp" type="image/webp">
+            <img src="images/punjabi_wedding_dhol.jpg" alt="Festive Dhol Beats" width="1152" height="864" loading="lazy" decoding="async">
           </picture>
           <div class="portfolio-overlay">
             <span class="portfolio-cat">Events</span>
@@ -262,7 +295,8 @@
         </div>
         <div class="portfolio-item" data-category="portraits">
           <picture>
-            <img src="images/punjabi_groom_portrait.jpg" alt="Turban Groom Portrait" loading="lazy">
+            <source srcset="images/punjabi_groom_portrait.webp" type="image/webp">
+            <img src="images/punjabi_groom_portrait.jpg" alt="Turban Groom Portrait" width="864" height="1152" loading="lazy" decoding="async">
           </picture>
           <div class="portfolio-overlay">
             <span class="portfolio-cat">Portraits</span>
@@ -390,17 +424,17 @@
           <form action="https://api.web3forms.com/submit" method="POST" class="contact-form" id="contact-form">
             <input type="hidden" name="access_key" value="e74d2bd6-15b6-4577-aacd-768080eab43f">
             <input type="hidden" name="subject" value="New Client Inquiry - Onkar Studio Website">
-            <input type="checkbox" name="botcheck" style="display: none;">
+            <input type="checkbox" name="botcheck" class="honeypot-field" tabindex="-1" aria-hidden="true">
             <div class="form-group">
-              <input type="text" name="name" class="form-input" placeholder=" " required id="form-name">
+              <input type="text" name="name" class="form-input" placeholder=" " required autocomplete="name" id="form-name">
               <label class="form-label" for="form-name">Full Name</label>
             </div>
             <div class="form-group">
-              <input type="email" name="email" class="form-input" placeholder=" " id="form-email">
+              <input type="email" name="email" class="form-input" placeholder=" " autocomplete="email" id="form-email">
               <label class="form-label" for="form-email">Email Address</label>
             </div>
             <div class="form-group">
-              <input type="tel" name="phone" class="form-input" placeholder=" " required id="form-phone">
+              <input type="tel" name="phone" class="form-input" placeholder=" " required autocomplete="tel" id="form-phone">
               <label class="form-label" for="form-phone">Phone Number</label>
             </div>
             <div class="form-group">
@@ -409,17 +443,18 @@
             </div>
             <button type="submit" class="btn btn-primary" id="form-submit-btn">
               <span class="btn-text">Send Message</span>
-              <span class="btn-spinner" style="display: none;"><i class="fas fa-spinner fa-spin"></i></span>
+              <span class="btn-spinner is-hidden"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i></span>
             </button>
-            <div id="form-result" class="form-result"></div>
+            <div id="form-result" class="form-result" role="status" aria-live="polite"></div>
           </form>
           <div class="map-container">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3395.733796541604!2d75.7441586!3d31.747196!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391b0983b8ed09ef%3A0xf32b2b1e15982306!2sOnkar%20Studio!5e0!3m2!1sen!2sin!4v1716710000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe title="Onkar Studio location on Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3395.733796541604!2d75.7441586!3d31.747196!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391b0983b8ed09ef%3A0xf32b2b1e15982306!2sOnkar%20Studio!5e0!3m2!1sen!2sin!4v1716710000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
       </div>
     </div>
   </section>
+  </main>
 
   <footer>
     <div class="container">

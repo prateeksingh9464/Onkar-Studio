@@ -439,14 +439,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!img) return;
 
+    const getImgUrl = (el) => {
+      const i = el?.querySelector('img');
+      return i ? (i.currentSrc || i.src) : '';
+    };
+
+    const preloadNeighbors = (idx) => {
+      const len = activeGalleryItems.length;
+      if (len <= 1) return;
+      [ (idx + 1) % len, (idx - 1 + len) % len ].forEach(nIdx => {
+        const url = getImgUrl(activeGalleryItems[nIdx]);
+        if (url) {
+          const pre = new Image();
+          pre.src = url;
+        }
+      });
+    };
+
     const applyImage = () => {
-      modalImg.src = img.src.replace('&w=600', '&w=1200');
+      modalImg.src = img.currentSrc || img.src;
       modalImg.alt = title;
       document.getElementById('modal-caption-title').textContent = title;
       document.getElementById('modal-caption-category').textContent = category;
       if (modalCounter) {
         modalCounter.textContent = `${padZero(currentGalleryIndex + 1)} / ${padZero(activeGalleryItems.length)}`;
       }
+      preloadNeighbors(currentGalleryIndex);
     };
 
     if (animateSwap && !prefersReducedMotion && !isModalSwitching) {
@@ -567,7 +585,7 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       formResult.classList.remove('active', 'success', 'error');
       submitBtn.disabled = true;
-      btnSpinner.style.display = 'inline-block';
+      btnSpinner.classList.remove('is-hidden');
 
       const formData = new FormData(contactForm);
 
@@ -593,7 +611,7 @@ document.addEventListener('DOMContentLoaded', () => {
         formResult.textContent = 'A connection error occurred. Please verify your internet and try again.';
       } finally {
         submitBtn.disabled = false;
-        btnSpinner.style.display = 'none';
+        btnSpinner.classList.add('is-hidden');
       }
     });
   }
@@ -603,6 +621,7 @@ document.addEventListener('DOMContentLoaded', () => {
      ========================================================= */
   const themeToggle = document.getElementById('theme-toggle');
   const themeIcon = document.getElementById('theme-icon');
+  const metaThemeColor = document.getElementById('meta-theme-color');
 
   if (themeToggle && themeIcon) {
     const getThemeChoice = () => localStorage.getItem('theme') || 'light';
@@ -610,6 +629,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const applyTheme = (choice, animate = false) => {
       localStorage.setItem('theme', choice);
       document.documentElement.setAttribute('data-theme', choice);
+      if (metaThemeColor) {
+        metaThemeColor.setAttribute('content', choice === 'dark' ? '#07090e' : '#f5f5f7');
+      }
 
       if (animate) {
         themeToggle.classList.add('spinning');
